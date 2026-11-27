@@ -1,0 +1,16 @@
+data/
+out/
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.env
+.DS_Store
+.vscode/
+.idea/
+.envrc
+*.db
+*.sqlite3
+*.csv
+.env.*
+!.env.example

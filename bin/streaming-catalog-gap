@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Run streaming-catalog-gap without installing anything. `pip install -e .` also works and
+# puts an equivalent command on your PATH, but needs python3-pip/python3-venv.
+set -euo pipefail
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+PYTHONPATH="$here/src${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m streaming_catalog_gap "$@"
