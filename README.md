@@ -356,7 +356,9 @@ to the data the code fetches.
 
 Required notices, reproduced verbatim as each source asks:
 
-> This product uses the TMDB API but is not endorsed or certified by TMDB.
+<a href="https://www.themoviedb.org/"><img src="docs/tmdb-logo.svg" alt="TMDB" height="12"></a>
+
+> This product uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.
 
 > Information courtesy of IMDb (https://www.imdb.com). Used with permission.
 
