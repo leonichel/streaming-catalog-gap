@@ -37,7 +37,8 @@ class Tmdb:
         key = (key or os.environ.get("TMDB_API_KEY") or "").strip()
         if not key:
             raise SystemExit(
-                "Missing credentials: export TMDB_API_KEY='...'\n"
+                "Missing credentials: put TMDB_API_KEY=... in .env "
+                "(cp .env.example .env) or export it.\n"
                 "Get one at https://www.themoviedb.org/settings/api "
                 "(both the v3 API key and the v4 read access token work)."
             )

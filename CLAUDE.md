@@ -1,11 +1,10 @@
 # Streaming Catalog Gap — notes for Claude
 
-Personal catalogue of films and shows that are **not** on any subscription
+A local catalogue of films and shows that are **not** on any subscription
 streaming service in the configured home country, and which countries do have
 them. Home country, year range and rating cutoffs live in `filters.json`.
 
-Write code, docs and commit messages in English regardless of the language the
-conversation is in.
+Code, docs and commit messages are in English.
 
 ## Start here
 
@@ -71,7 +70,7 @@ a foreground call.
 When the data claims a title is somewhere it is not:
 
 ```bash
-./bin/scgap flag --tmdb-id 12345 --country US --provider Netflix
+./bin/scgap flag --media-type movie --tmdb-id 12345 --country US --provider Netflix
 ```
 
 Flags survive refreshes and apply both ways — flagging a Brazilian offer puts

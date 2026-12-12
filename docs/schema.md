@@ -82,6 +82,6 @@ and your corrections must survive them.
 than bound: SQL has no way to bind a list, and both come from module constants
 rather than user input. Everything a user supplies — genres, languages,
 thresholds, country codes — is bound. `limit` passes through `int()`.
-`--countries` never reaches SQL at all; it is applied in Python after the
-query, which is why `--limit` combined with it can return fewer rows than
-asked.
+`--countries` is bound inside the query as an `EXISTS` clause, so `LIMIT`
+applies after the country filter and `--limit` returns the top N titles in
+those countries.

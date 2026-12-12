@@ -188,8 +188,9 @@ def changes(conn, days=7, home="BR"):
 
 # TMDB's terms require this notice wherever the data is displayed, so it
 # travels with the output rather than living only in the README.
-ATTRIBUTION = ("Data from TMDB (not endorsed or certified by TMDB); "
-               "streaming availability licensed by TMDB from JustWatch; "
+ATTRIBUTION = ("This product uses the TMDB API but is not endorsed or "
+               "certified by TMDB. "
+               "Streaming availability licensed by TMDB from JustWatch; "
                "ratings from the IMDb public datasets, "
                "information courtesy of IMDb (https://www.imdb.com), "
                "used with permission. Personal, non-commercial use only.")

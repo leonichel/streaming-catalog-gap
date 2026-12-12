@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "streaming-catalog-gap"
 version = "1.0.0"
-description = "Find highly-rated films that are not on any streaming service in your country, and where they are"
+description = "Find highly-rated films and shows that are not on any streaming service in your country, and where they are"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }

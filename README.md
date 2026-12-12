@@ -83,7 +83,7 @@ A `CLAUDE.md` ships with the repo. The agent reads it, clones, walks you
 through the one thing it cannot do for you — getting your key — and runs the
 collection. Then you just ask it questions.
 
-### Or three steps by hand
+### Or four steps by hand
 
 **1 · Clone**
 
@@ -173,14 +173,16 @@ per-episode IMDb ratings for every collected show, and `seasons` draws the
 curve:
 
 ```
-$ streaming-catalog-gap episodes      # offline, no API calls, ~305k episodes
-$ streaming-catalog-gap seasons "Game of Thrones"
+$ ./bin/scgap episodes      # offline, no API calls, ~305k episodes
+$ ./bin/scgap seasons "Game of Thrones"
 
 Game of Thrones (2011)  ·  8 seasons, 73 rated episodes  ·  average 8.63
 
 season  eps   avg  worst  best   curve
      1   10  8.98    8.5   9.6   ███████████████████████████
+     …
      4   10  9.26    8.6   9.7   ████████████████████████████
+     …
      8    6   6.4     4.0   7.9   █████████
 
   best season: 4 (9.26)   ·   8.98 ↓ 6.4 over its run (-2.58)
@@ -207,6 +209,9 @@ Sort by `ep_climb` to find slow burns:
 # then sort the CSV by ep_climb
 ```
 
+Every CSV starts with a one-line `#` attribution comment; skip it when loading
+(`pandas.read_csv(path, comment="#")`, or delete the line in a spreadsheet).
+
 Only episodes of collected shows are stored. The full IMDb dump holds 10M of
 them; restricted to shows that pass a real filter it is about 305k, which is
 why SQLite remains the right tool here.
@@ -214,16 +219,20 @@ why SQLite remains the right tool here.
 ## Correcting bad data
 
 Availability data is approximate (see [docs/data-sources.md](docs/data-sources.md)).
-When it claims a film is somewhere it is not:
+When it claims a title is somewhere it is not:
 
 ```bash
-./bin/streaming-catalog-gap flag --tmdb-id 12345 --country US --provider Netflix --note "checked 25 Nov"
-./bin/streaming-catalog-gap flag --tmdb-id 12345 --country US        # the whole country
+./bin/scgap flag --media-type movie --tmdb-id 12345 --country US --provider Netflix --note "checked 25 Nov"
+./bin/scgap flag --media-type tv --tmdb-id 1396 --country US        # the whole country
 ```
 
 The flag suppresses that offer from reports without touching the raw data, and
 survives every later refresh. It works both ways: flagging a *domestic* offer
-puts the film back on your list.
+puts the title back on your list.
+
+`--media-type` is required because TMDB numbers films and shows separately:
+film 1396 and show 1396 are different titles, and the `tmdb_id` and
+`media_type` columns of the report tell you which one you have.
 
 ## Filters
 

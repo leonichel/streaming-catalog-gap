@@ -14,8 +14,8 @@ def log(message):
 def build_parser(cfg):
     parser = argparse.ArgumentParser(
         prog="streaming-catalog-gap",
-        description="Find highly-rated films absent from your country's streaming "
-                    "catalogues, and where they are available instead.",
+        description="Find highly-rated films and shows absent from your country's "
+                    "streaming catalogues, and where they are available instead.",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -90,8 +90,9 @@ def build_parser(cfg):
 
     flag = sub.add_parser("flag", help="record a divergence you confirmed by hand")
     flag.add_argument("--tmdb-id", type=int, required=True)
-    flag.add_argument("--media-type", choices=["movie", "tv"], default="movie",
-                      help="which TMDB namespace the id belongs to")
+    flag.add_argument("--media-type", choices=["movie", "tv"], required=True,
+                      help="which TMDB namespace the id belongs to: "
+                           "film 1396 and show 1396 are different titles")
     flag.add_argument("--country", required=True)
     flag.add_argument("--provider", default="*", help="'*' flags the whole country")
     flag.add_argument("--note", default="")
